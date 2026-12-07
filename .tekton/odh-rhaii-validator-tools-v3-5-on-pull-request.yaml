@@ -14,8 +14,8 @@ metadata:
       && target_branch == "rhoai-3.5"
       && ( files.all.exists(p, ! p.matches('^\\.tekton/')) || ".tekton/odh-rhaii-validator-tools-v3-5-on-pull-request.yaml".pathChanged() )
   labels:
-    appstudio.openshift.io/application: rhoai-v3-5
-    appstudio.openshift.io/component: odh-rhaii-validator-tools-v3-5
+    appstudio.openshift.io/application: automation
+    appstudio.openshift.io/component: pull-request-pipelines-odh-rhaii-validator-tools
     pipelines.appstudio.openshift.io/type: build
   name: odh-rhaii-validator-tools-v3-5-on-pull-request
   namespace: rhoai-tenant
@@ -32,8 +32,10 @@ spec:
     value: quay.io/rhoai/odh-rhaii-validator-tools-rhel9:on-pr-{{pull_request_number}}
   - name: image-expires-after
     value: 30d
-  - name: rhoai-version
-    value: "3.5.3"
+  - name: additional-labels
+    value:
+    - version=on-pr-{{revision}}
+    - io.openshift.tags=odh-rhaii-validator-tools
   - name: dockerfile
     value: Dockerfile.konflux.validator.tools
   - name: path-context
