@@ -20,7 +20,6 @@ packages:
   - iperf3
   - tcpdump
   - pciutils
-  - libnl3
 
 arches:
   - x86_64

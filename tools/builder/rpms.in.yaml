@@ -1,6 +1,6 @@
 contentOrigin:
   repofiles:
-    - ../../rpm-repos/redhat.repo
+    - ../../rpm-repos/ubi.repo
 
 packages:
   # Builder stage (build dependencies for rdma-core, libfabric, fabtests, and perftest)
@@ -14,7 +14,6 @@ packages:
   - pkg-config
   - cmake
   - ninja-build
-  - libnl3-devel
   - python3
   - pciutils-devel
 
